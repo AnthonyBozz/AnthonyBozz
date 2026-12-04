@@ -285,8 +285,8 @@ figcaption {
 .skyline { width: 100%; height: clamp(190px, 26vw, 380px); display: block; }
 .skyline-wrap { position: relative; }
 .skyline { height: clamp(320px, 39vw, 560px); }
-#supertall .fins line { stroke: #3a3a3a; stroke-width: 1; }
-#supertall .bands rect { fill: #ffb27a; opacity: 0.06; transition: opacity 0.25s, fill 0.25s; }
+#supertall .fins line { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; }
+#supertall .bands rect { fill: #e9eef3; opacity: 0.35; transition: opacity 0.25s, fill 0.25s; }
 #supertall .bands rect.lit { fill: #ffc58f; opacity: 0.95; }
 #supertall .scan { stroke: #e8590c; stroke-width: 1.5; stroke-dasharray: 5 4; opacity: 0; transition: opacity 0.2s; }
 #supertall .readout { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
