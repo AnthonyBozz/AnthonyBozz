@@ -281,7 +281,7 @@ figcaption {
 }
 
 /* ---------- Skyline silhouette ---------- */
-.skyline-wrap { line-height: 0; border-top: 6px solid var(--line); background: #111; }
+.skyline-wrap { line-height: 0; border-top: 6px solid var(--line); background: #f3f2ef; }
 .skyline { width: 100%; height: clamp(190px, 26vw, 380px); display: block; }
 .skyline-wrap { position: relative; }
 .skyline { height: clamp(320px, 39vw, 560px); }
