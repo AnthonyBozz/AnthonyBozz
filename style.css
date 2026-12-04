@@ -283,3 +283,20 @@ figcaption {
 /* ---------- Skyline silhouette ---------- */
 .skyline-wrap { line-height: 0; border-top: 6px solid var(--line); background: #111; }
 .skyline { width: 100%; height: clamp(190px, 26vw, 380px); display: block; }
+.skyline-wrap { position: relative; }
+.skyline { height: clamp(320px, 39vw, 560px); }
+#supertall .fins line { stroke: #3a3a3a; stroke-width: 1; }
+#supertall .bands rect { fill: #ffb27a; opacity: 0.06; transition: opacity 0.25s, fill 0.25s; }
+#supertall .bands rect.lit { fill: #ffc58f; opacity: 0.95; }
+#supertall .scan { stroke: #e8590c; stroke-width: 1.5; stroke-dasharray: 5 4; opacity: 0; transition: opacity 0.2s; }
+#supertall .readout { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+#supertall.active .scan, #supertall.active .readout { opacity: 1; }
+#supertall .readout rect { fill: #111; }
+#supertall .readout text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #fff; }
+#supertall .readout .r1 { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; fill: #ff922b; }
+#supertall .readout .r2 { font-size: 15px; font-weight: 800; }
+#supertall .hit { fill: transparent; cursor: ns-resize; touch-action: none; }
+.skyline-hint {
+  position: absolute; left: 1.5rem; top: 1.25rem; margin: 0; line-height: 1;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8a7f75;
+}
