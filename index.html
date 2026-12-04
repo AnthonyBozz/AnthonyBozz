@@ -14,8 +14,6 @@
       <nav class="nav">
         <a href="index.html" aria-current="page">Home</a>
         <a href="index.html#entries">Portfolio</a>
-        <a href="index.html#tower">Tower</a>
-        <a href="index.html#analysis">Analysis Lab</a>
         <a href="construction-management-ellisdon.html">EllisDon</a>
         <a href="commercial-construction-bozzbuilt.html">BozzBuilt</a>
       </nav>
@@ -38,83 +36,21 @@
       </div>
     </section>
 
-    <section class="section" id="tower">
-      <div class="wrap tower-grid">
-        <div class="tower-stage">
-          <svg id="tower-svg" viewBox="0 0 420 700" role="group" aria-label="Interactive skyscraper. Each block of floors is a portfolio entry.">
-            <title>Portfolio skyscraper</title>
-          </svg>
-        </div>
-        <div class="tower-side">
-          <h2 class="section-title">Building My Portfolio</h2>
-          <p class="section-lede">Each block of floors is one portfolio entry. Hover over or tap a block to see the project, and click to open it.</p>
-
-          <div id="tower-info" class="tower-info" aria-live="polite"></div>
-
-          <div class="controls">
-            <label class="ctl">
-              <span>Wind load <output id="tower-wind-out">Calm</output></span>
-              <input id="tower-wind" type="range" min="0" max="100" value="0">
-            </label>
-            <div class="btns">
-              <button id="tower-rebuild" class="btn" type="button">↻ Rebuild</button>
-              <button id="tower-night" class="btn" type="button" aria-pressed="false">☾ Night</button>
-            </div>
-            <p class="fine">Floors built: <strong id="tower-count">0</strong> / 14 &middot; sway is exaggerated for display</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark" id="analysis">
-      <div class="wrap">
-        <h2 class="section-title">Structural Analysis Lab</h2>
-        <p class="section-lede">A simply supported steel beam, solved live. Drag the point load along the beam or change the inputs, and the reactions, shear force diagram, bending moment diagram and deflected shape update instantly. Hover over the diagrams to read values at any point.</p>
-
-        <div class="lab">
-          <div class="lab-controls">
-            <label class="ctl"><span>Span, L <output id="o-L"></output></span>
-              <input id="b-L" type="range" min="3" max="12" step="0.5" value="8"></label>
-            <label class="ctl"><span>Point load, P <output id="o-P"></output></span>
-              <input id="b-P" type="range" min="0" max="200" step="5" value="80"></label>
-            <label class="ctl"><span>Load position, a <output id="o-a"></output></span>
-              <input id="b-a" type="range" min="0" max="8" step="0.05" value="3"></label>
-            <label class="ctl"><span>Distributed load, w <output id="o-w"></output></span>
-              <input id="b-w" type="range" min="0" max="40" step="1" value="10"></label>
-            <label class="ctl"><span>Steel section</span>
-              <select id="b-sec">
-                <option>W250x33</option>
-                <option>W310x39</option>
-                <option selected>W410x46</option>
-                <option>W530x66</option>
-              </select></label>
-            <button id="b-reset" class="btn" type="button">Reset</button>
-
-            <dl class="results">
-              <div><dt>Reaction R<sub>A</sub></dt><dd id="r-RA"></dd></div>
-              <div><dt>Reaction R<sub>B</sub></dt><dd id="r-RB"></dd></div>
-              <div><dt>Max shear</dt><dd id="r-V"></dd></div>
-              <div><dt>Max moment</dt><dd id="r-M"></dd></div>
-              <div><dt>Max deflection</dt><dd id="r-d"></dd></div>
-              <div><dt>Limit L/360</dt><dd id="r-lim"></dd></div>
-            </dl>
-            <p id="r-check" class="check"></p>
-          </div>
-
-          <div class="lab-canvas">
-            <svg id="beam-svg" viewBox="0 0 800 605" role="img" aria-label="Beam with loads, shear force diagram and bending moment diagram">
-              <defs>
-                <marker id="arrow-down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
-                <marker id="arrow-down-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
-                <marker id="arrow-up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker>
-              </defs>
-            </svg>
-            <div id="beam-tip" class="beam-tip" hidden></div>
-            <p class="fine">Assumes linear-elastic behaviour with E = 200 GPa and I<sub>x</sub> from standard W-section tables. Self-weight is ignored and the deflected shape is exaggerated. This is an educational tool, not a design check.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="skyline-wrap">
+        <svg class="skyline" viewBox="0 -60 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#fbe3d3"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="-60" width="1440" height="360" fill="url(#dusk)"/>
+          <circle cx="890" cy="180" r="95" fill="#e8590c" opacity="0.85"/>
+          <g fill="#cfc6bd"><rect x="-10" y="197" width="43" height="103"/><rect x="10" y="169" width="2" height="30"/><rect x="27" y="156" width="61" height="144"/><rect x="91" y="187" width="50" height="113"/><rect x="135" y="173" width="83" height="127"/><rect x="214" y="184" width="67" height="116"/><rect x="277" y="206" width="61" height="94"/><rect x="334" y="207" width="50" height="93"/><rect x="343" y="177" width="32" height="31"/><rect x="386" y="166" width="63" height="134"/><rect x="448" y="184" width="46" height="116"/><rect x="456" y="154" width="29" height="31"/><rect x="491" y="203" width="40" height="97"/><rect x="525" y="217" width="48" height="83"/><rect x="569" y="210" width="58" height="90"/><rect x="623" y="200" width="60" height="100"/><rect x="686" y="188" width="72" height="112"/><rect x="758" y="147" width="83" height="153"/><rect x="798" y="119" width="2" height="30"/><rect x="840" y="217" width="42" height="83"/><rect x="879" y="163" width="73" height="137"/><rect x="952" y="135" width="77" height="165"/><rect x="1032" y="224" width="83" height="76"/><rect x="1114" y="178" width="75" height="122"/><rect x="1190" y="162" width="90" height="138"/><rect x="1280" y="199" width="45" height="101"/><rect x="1302" y="171" width="2" height="30"/><rect x="1327" y="176" width="79" height="124"/><rect x="1366" y="148" width="2" height="30"/><rect x="1408" y="178" width="43" height="122"/></g>
+          <g fill="#111" color="#111"><rect x="1080" y="65" width="7" height="235"/><rect x="930" y="59" width="215" height="5"/><rect x="1120" y="63" width="22" height="13"/><polygon points="1078,59 1083.5,31 1089,59"/><line x1="1083.5" y1="31" x2="940" y2="59" stroke="currentColor" stroke-width="1"/><line x1="1083.5" y1="31" x2="1140" y2="59" stroke="currentColor" stroke-width="1"/><rect x="985" y="64" width="1" height="70"/><rect x="972" y="134" width="26" height="4"/><rect x="-20" y="216" width="80" height="84"/><rect x="63" y="180" width="67" height="120"/><rect x="132" y="241" width="61" height="59"/><rect x="194" y="213" width="39" height="87"/><rect x="212" y="185" width="2" height="30"/><rect x="238" y="211" width="80" height="89"/><rect x="323" y="188" width="50" height="112"/><rect x="378" y="228" width="60" height="72"/><rect x="443" y="196" width="40" height="104"/><rect x="450" y="166" width="26" height="31"/><rect x="487" y="166" width="63" height="134"/><rect x="553" y="153" width="65" height="147"/><rect x="840" y="132" width="72" height="168"/><rect x="917" y="201" width="44" height="99"/><rect x="964" y="202" width="69" height="98"/><rect x="976" y="172" width="44" height="31"/><rect x="1036" y="182" width="79" height="118"/><rect x="1117" y="228" width="65" height="72"/><rect x="1185" y="171" width="43" height="129"/><rect x="1234" y="230" width="63" height="70"/><rect x="1300" y="233" width="53" height="67"/><rect x="1356" y="225" width="44" height="75"/><rect x="1405" y="173" width="38" height="127"/><rect x="655" y="150" width="130" height="150"/><rect x="665" y="95" width="110" height="205"/><rect x="676" y="55" width="88" height="245"/><rect x="689" y="32" width="62" height="268"/><polygon points="689,32 720,8 751,32"/><rect x="718.5" y="-45" width="3" height="55"/></g>
+          <g fill="#ffb27a" opacity="0.75"><rect x="-5" y="256" width="3" height="5"/><rect x="13" y="268" width="3" height="5"/><rect x="22" y="268" width="3" height="5"/><rect x="13" y="280" width="3" height="5"/><rect x="87" y="220" width="3" height="5"/><rect x="105" y="232" width="3" height="5"/><rect x="87" y="256" width="3" height="5"/><rect x="78" y="280" width="3" height="5"/><rect x="147" y="281" width="3" height="5"/><rect x="262" y="251" width="3" height="5"/><rect x="280" y="251" width="3" height="5"/><rect x="244" y="263" width="3" height="5"/><rect x="244" y="275" width="3" height="5"/><rect x="338" y="276" width="3" height="5"/><rect x="356" y="276" width="3" height="5"/><rect x="384" y="268" width="3" height="5"/><rect x="420" y="280" width="3" height="5"/><rect x="449" y="230" width="3" height="5"/><rect x="449" y="242" width="3" height="5"/><rect x="449" y="266" width="3" height="5"/><rect x="511" y="206" width="3" height="5"/><rect x="529" y="206" width="3" height="5"/><rect x="511" y="242" width="3" height="5"/><rect x="529" y="254" width="3" height="5"/><rect x="604" y="193" width="3" height="5"/><rect x="604" y="205" width="3" height="5"/><rect x="568" y="217" width="3" height="5"/><rect x="586" y="217" width="3" height="5"/><rect x="595" y="217" width="3" height="5"/><rect x="568" y="253" width="3" height="5"/><rect x="595" y="265" width="3" height="5"/><rect x="559" y="277" width="3" height="5"/><rect x="873" y="208" width="3" height="5"/><rect x="855" y="220" width="3" height="5"/><rect x="891" y="244" width="3" height="5"/><rect x="873" y="256" width="3" height="5"/><rect x="882" y="256" width="3" height="5"/><rect x="855" y="280" width="3" height="5"/><rect x="970" y="212" width="3" height="5"/><rect x="1024" y="212" width="3" height="5"/><rect x="988" y="224" width="3" height="5"/><rect x="988" y="260" width="3" height="5"/><rect x="979" y="272" width="3" height="5"/><rect x="988" y="272" width="3" height="5"/><rect x="1024" y="272" width="3" height="5"/><rect x="1051" y="222" width="3" height="5"/><rect x="1078" y="246" width="3" height="5"/><rect x="1105" y="246" width="3" height="5"/><rect x="1069" y="258" width="3" height="5"/><rect x="1105" y="270" width="3" height="5"/><rect x="1096" y="282" width="3" height="5"/><rect x="1123" y="268" width="3" height="5"/><rect x="1200" y="271" width="3" height="5"/><rect x="1191" y="283" width="3" height="5"/><rect x="1240" y="270" width="3" height="5"/><rect x="1333" y="273" width="3" height="5"/><rect x="1342" y="285" width="3" height="5"/><rect x="1380" y="265" width="3" height="5"/><rect x="1420" y="213" width="3" height="5"/><rect x="1411" y="225" width="3" height="5"/><rect x="1411" y="249" width="3" height="5"/><rect x="1420" y="249" width="3" height="5"/><rect x="662" y="155" width="3" height="5"/><rect x="662" y="285" width="3" height="5"/><rect x="670" y="235" width="3" height="5"/><rect x="670" y="285" width="3" height="5"/><rect x="678" y="205" width="3" height="5"/><rect x="678" y="245" width="3" height="5"/><rect x="686" y="155" width="3" height="5"/><rect x="686" y="235" width="3" height="5"/><rect x="694" y="195" width="3" height="5"/><rect x="694" y="235" width="3" height="5"/><rect x="694" y="255" width="3" height="5"/><rect x="702" y="175" width="3" height="5"/><rect x="702" y="245" width="3" height="5"/><rect x="718" y="275" width="3" height="5"/><rect x="726" y="255" width="3" height="5"/><rect x="734" y="155" width="3" height="5"/><rect x="742" y="155" width="3" height="5"/><rect x="742" y="265" width="3" height="5"/><rect x="750" y="165" width="3" height="5"/><rect x="750" y="205" width="3" height="5"/><rect x="750" y="225" width="3" height="5"/><rect x="750" y="275" width="3" height="5"/><rect x="758" y="265" width="3" height="5"/><rect x="758" y="275" width="3" height="5"/><rect x="766" y="185" width="3" height="5"/><rect x="774" y="155" width="3" height="5"/><rect x="774" y="195" width="3" height="5"/><rect x="774" y="245" width="3" height="5"/><rect x="774" y="275" width="3" height="5"/></g>
+        </svg>
+    </div>
 
     <section class="section alt" id="entries">
       <div class="wrap">
@@ -160,7 +96,5 @@
       <span>Civil Engineering Portfolio</span>
     </div>
   </footer>
-  <script src="tower.js"></script>
-  <script src="beam.js"></script>
 </body>
 </html>
